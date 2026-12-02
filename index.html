@@ -46,7 +46,7 @@ let lastIndex=-1;
 function createRoom(){const p=data.parties[Number($('#party').value)];if(!p)return alert('Prépare une partie');live('create',{ids:p.ids})}
 function phase(status){live('phase',{status})}
 function next(){live('next')}
-function join(){const code=$('#code').value.trim(),name=$('#pseudo').value.trim();if(!/^\\d{6}$/.test(code)||!name)return alert('Code ou pseudo invalide');live('join',{code,name,token:''})}
+function join(){const code=String($('#code').value).trim(),name=$('#pseudo').value.trim();if(!/^[0-9]{6}$/.test(code)||!name)return alert('Saisissez un code à six chiffres et un pseudo');live('join',{code,name,token:''})}
 function norm(s){return s.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').trim().toLowerCase()}
 function mode(mode){live('mode',{mode,index:data.room.index})}
 function choose(id){live('answer',{id,index:data.room.index})}
